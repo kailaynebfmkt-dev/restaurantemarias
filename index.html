@@ -57,6 +57,12 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"></noscript>
 
 <script>
+  /* CARDÁPIO DE HOJE: cole aqui a URL do app da web do Apps Script (termina em /exec).
+     Vazia = o botão "Cardápio de hoje" não aparece. Instruções em apps-script/LEIAME.md */
+  window.CARDAPIO_URL = 'https://script.google.com/macros/s/AKfycbzxLQRSgUveOX65PbeNmLKJ8YWUmrcpgB85eU6DEJ4FeJLXjS-EsUPg_a6vv9GIawlH/exec';
+</script>
+
+<script>
   /* Marca que há JS. A intro só aparece se o JS rodar e o visitante aceitar movimento. */
   (function(){
     var h = document.documentElement;
@@ -139,7 +145,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
 .menu-aberto .hamb span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .menu-aberto .topo{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 .menu-aberto .topo::before{opacity:0}
-.menu-aberto .zap-flutua{display:none}
+.menu-aberto .zap-flutua,.menu-aberto .cd-flutua{display:none}
 
 .gaveta{position:fixed;inset:0;z-index:55;background:radial-gradient(90% 70% at 50% 30%,#6d1210,var(--vinho));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:90px 24px 30px;overflow:auto;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
 .menu-aberto .gaveta{visibility:visible;opacity:1;transition:opacity .35s}
@@ -403,6 +409,50 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
 .balao.mostra{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s var(--ease)}
 .balao a{padding:12px 4px 12px 18px;font-weight:600;font-size:.88rem;text-decoration:none;white-space:nowrap;color:var(--tinta)}
 .balao button{background:none;border:0;font-size:1.3rem;line-height:1;color:#777;cursor:pointer;padding:10px 12px}
+
+/* ---------- cardápio de hoje (aparece só se o cardápio carregar) ---------- */
+.cd-flutua{--cd-margem:clamp(14px,2.4vw,28px);position:fixed;z-index:50;right:var(--cd-margem);bottom:calc(var(--cd-margem) + env(safe-area-inset-bottom) + 74px);display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:var(--ui)}
+.cd-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px 10px 16px;border-radius:999px;border:1.5px solid var(--ouro);background:var(--bordo);color:var(--creme);font:700 .82rem/1.2 var(--ui);letter-spacing:.04em;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transition:transform .25s,background-color .25s}
+.cd-btn:hover{transform:translateY(-3px);background:#6d1210}
+.cd-btn .cd-ico{font-size:1.15rem;line-height:1}
+.cd-flutua.aberto{z-index:70}
+.cd-painel{position:absolute;right:0;bottom:calc(100% + 10px);width:min(400px,calc(100vw - 28px));max-height:min(620px,calc(100dvh - 250px));display:flex;flex-direction:column;background:var(--areia);color:var(--tinta);border:1.5px solid var(--ouro);border-radius:var(--raio);box-shadow:0 24px 60px -16px rgba(0,0,0,.6);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);transform-origin:bottom right;transition:opacity .25s,transform .3s var(--ease),visibility 0s .3s}
+.cd-painel.aberto{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s var(--ease)}
+.cd-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;background:var(--bordo);color:var(--creme)}
+.cd-topo h3{font:700 1.15rem/1.2 var(--display)}
+.cd-topo small{display:block;margin-top:2px;font-size:.74rem;font-weight:500;letter-spacing:.06em;color:var(--ouro)}
+.cd-fechar{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--creme);font-size:1.4rem;line-height:1;cursor:pointer}
+.cd-fechar:hover{background:rgba(255,255,255,.22)}
+.cd-abas{display:flex;gap:6px;padding:10px 14px 0;background:var(--bordo)}
+.cd-aba{flex:1;padding:11px 8px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.1);color:var(--creme);font:700 .76rem/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.cd-aba[aria-selected="true"]{background:var(--areia);color:var(--bordo)}
+.cd-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px;-webkit-overflow-scrolling:touch}
+.cd-cat+.cd-cat{margin-top:14px}
+.cd-cat h4{margin-bottom:7px;font:700 .7rem/1.2 var(--ui);letter-spacing:.26em;text-transform:uppercase;color:#8a4a12}
+.cd-itens{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.cd-itens li{padding:5px 11px;border-radius:999px;background:#fff;border:1px solid #ecd9b8;font-size:.84rem;line-height:1.35}
+.cd-precos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.cd-preco{padding:12px 10px;border-radius:14px;text-align:center;background:var(--creme)}
+.cd-preco.ouro-bg{background:var(--ouro)}
+.cd-preco span{display:block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bordo)}
+.cd-preco b{display:block;font:700 1.55rem/1.2 var(--display);color:var(--bordo)}
+.cd-op{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:14px;border-radius:14px;background:var(--bordo);color:var(--creme);border:1.5px solid var(--ouro)}
+.cd-op+.cd-op{margin-top:10px}
+.cd-num{grid-row:1 / span 2;width:56px;height:56px;border-radius:50%;background:var(--ouro);color:var(--bordo);display:grid;place-content:center;text-align:center;line-height:1}
+.cd-num small{display:block;font:700 .5rem/1 var(--ui);letter-spacing:.08em}
+.cd-num b{font:700 1.5rem/1.05 var(--display)}
+.cd-op h5{font:700 1.05rem/1.25 var(--display);align-self:end}
+.cd-op p{font-size:.8rem;line-height:1.4;color:#ead3b3;align-self:start}
+.cd-pedir{grid-column:1 / -1;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;border-radius:999px;background:var(--ouro);color:var(--bordo);font:700 .74rem/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.cd-pedir:hover{background:var(--creme)}
+.cd-marmita{margin-top:14px;text-align:center;font:700 1.05rem/1.4 var(--display);color:var(--bordo)}
+.cd-fds{padding:6px 2px;font:600 1.12rem/1.5 var(--display);color:var(--bordo);text-align:center}
+.cd-fds a{display:inline-flex;margin-top:14px}
+.cd-rodape{margin-top:16px;text-align:center;font-size:.76rem}
+.cd-rodape a{color:#8a4a12;text-underline-offset:3px}
+.cd-btn:focus-visible,.cd-aba:focus-visible,.cd-fechar:focus-visible,.cd-pedir:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
+@media (max-width:560px){.cd-btn{padding:10px 16px 10px 14px}}
+@media (prefers-reduced-motion:reduce){.cd-painel,.cd-painel.aberto,.cd-btn{transition:none}}
 
 /* ---------- tablet / celular ---------- */
 @media (max-width:1040px){
@@ -900,7 +950,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
     body.classList.toggle('menu-aberto', abrir);
     hamb.setAttribute('aria-expanded', abrir);
     hamb.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
-    $$('main, footer, .faixa, .pular-conteudo, .zap-flutua').forEach(function(el){ el.inert = abrir; });
+    $$('main, footer, .faixa, .pular-conteudo, .zap-flutua, .cd-flutua').forEach(function(el){ el.inert = abrir; });
     if (lenis) lenis[abrir ? 'stop' : 'start']();
   }
   hamb.addEventListener('click', function(){ menu(!body.classList.contains('menu-aberto')); });
@@ -1145,6 +1195,169 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
   gsap.to('.hero-texto', {yPercent:-8, opacity:.25, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
 
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+/* ===== Cardápio de hoje (botão + painel) =====
+   Lê o JSON do Apps Script (URL em window.CARDAPIO_URL, no topo do arquivo).
+   Qualquer problema (sem URL, erro, lento, sem cardápio) = nada aparece e o site segue normal. */
+(function(){
+  'use strict';
+  try {
+    var url = window.CARDAPIO_URL || '', teste = false;
+    /* só em localhost: ?cardapio=exemplo | fds | vazio carrega um JSON de teste */
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+      var q = new URLSearchParams(location.search).get('cardapio');
+      var testes = { exemplo:'apps-script/exemplo-cardapio.json', fds:'apps-script/exemplo-fim-de-semana.json', vazio:'apps-script/exemplo-vazio.json' };
+      if (q && testes[q]){ url = testes[q]; teste = true; }
+    }
+    if (!url || !window.fetch) return;
+
+    var ctl = window.AbortController ? new AbortController() : null;
+    var limite = setTimeout(function(){ if (ctl) ctl.abort(); }, 8000);
+    fetch(url, ctl ? { signal: ctl.signal } : {})
+      .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){ clearTimeout(limite); monta(d); })
+      .catch(function(){ clearTimeout(limite); });
+
+    function hojeBrasilia(){
+      var p = {};
+      new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'})
+        .formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day;
+    }
+    function el(tag, cls, txt){
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (txt !== undefined && txt !== null) e.textContent = String(txt);
+      return e;
+    }
+    function lista(v){ return Array.isArray(v) ? v.map(String).filter(Boolean) : []; }
+
+    function monta(d){
+      if (!d || typeof d !== 'object' || d.vazio) return;
+      var fds = d.fimDeSemana === true;
+      var buffet = d.buffet || {}, delivery = [];
+      var CATS = [['saladas','Saladas'],['quentes','Pratos quentes'],['guarnicoes','Guarnições'],['grelhados','Grelhados na hora'],['sobremesas','Sobremesas']];
+      var temBuffet = CATS.some(function(c){ return lista(buffet[c[0]]).length; });
+      if (Array.isArray(d.delivery)) delivery = d.delivery.filter(function(o){ return o && o.prato; });
+      if (!fds && !temBuffet && !delivery.length) return;
+      /* não mostra cardápio de outro dia (cache velho) */
+      if (!teste && d.data && d.data !== hojeBrasilia()) return;
+
+      var precos = d.precos || {};
+      var zap = String(d.whatsapp || '5551995229307').replace(/\D/g,'');
+      var artes = d.artes || {};
+      var dataTxt = '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d.data || '')) dataTxt = (d.dia ? String(d.dia) + ', ' : '') + d.data.slice(8) + '/' + d.data.slice(5,7);
+
+      var raiz = el('aside','cd-flutua'); raiz.setAttribute('aria-label','Cardápio de hoje');
+      var btn = el('button','cd-btn'); btn.type = 'button';
+      btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','cd-painel');
+      var ico = el('span','cd-ico','🍽'); ico.setAttribute('aria-hidden','true');
+      btn.appendChild(ico); btn.appendChild(document.createTextNode('Cardápio de hoje'));
+
+      var painel = el('div','cd-painel'); painel.id = 'cd-painel';
+      painel.setAttribute('role','dialog'); painel.setAttribute('aria-label','Cardápio de hoje'); painel.tabIndex = -1;
+      painel.setAttribute('data-lenis-prevent','');
+      var topo = el('div','cd-topo'), tt = el('div');
+      tt.appendChild(el('h3','', 'Cardápio de hoje'));
+      if (dataTxt) tt.appendChild(el('small','', dataTxt));
+      var fechar = el('button','cd-fechar','×'); fechar.type = 'button'; fechar.setAttribute('aria-label','Fechar cardápio');
+      topo.appendChild(tt); topo.appendChild(fechar); painel.appendChild(topo);
+
+      var corpo = el('div','cd-corpo');
+      var rodape = el('p','cd-rodape'), linkArte = el('a','', 'ver arte do dia');
+      linkArte.target = '_blank'; linkArte.rel = 'noopener'; rodape.appendChild(linkArte); rodape.hidden = true;
+
+      if (fds){
+        var f = el('div','cd-fds','Sábado e domingo: buffet com churrasco, picanha e camarão · R$ 65');
+        var a = el('a','btn btn-brasa','Chamar no WhatsApp');
+        a.href = 'https://wa.me/' + zap + '?text=' + encodeURIComponent('Olá, Marias! Quero saber do buffet com churrasco no fim de semana.');
+        a.target = '_blank'; a.rel = 'noopener';
+        f.appendChild(document.createElement('br')); f.appendChild(a);
+        corpo.appendChild(f); painel.appendChild(corpo);
+      } else {
+        var abas = el('div','cd-abas'); abas.setAttribute('role','tablist');
+        var paineis = {}, botoes = {};
+        function aba(id, rotulo){
+          var b = el('button','cd-aba', rotulo); b.type = 'button'; b.id = 'cd-aba-' + id;
+          b.setAttribute('role','tab'); b.setAttribute('aria-controls','cd-p-' + id); b.setAttribute('aria-selected','false'); b.tabIndex = -1;
+          abas.appendChild(b); botoes[id] = b;
+          var p = el('div','cd-aba-painel'); p.id = 'cd-p-' + id; p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby', b.id); p.hidden = true;
+          paineis[id] = p; corpo.appendChild(p);
+          b.addEventListener('click', function(){ ativa(id); });
+          b.addEventListener('keydown', function(e){
+            var ids = Object.keys(botoes), i = ids.indexOf(id);
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+              var n = ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length];
+              ativa(n); botoes[n].focus(); e.preventDefault();
+            }
+          });
+          return p;
+        }
+        function ativa(id){
+          Object.keys(botoes).forEach(function(k){
+            var on = k === id;
+            botoes[k].setAttribute('aria-selected', on); botoes[k].tabIndex = on ? 0 : -1; paineis[k].hidden = !on;
+          });
+          var url = artes[id];
+          rodape.hidden = !url; if (url) linkArte.href = url;
+        }
+
+        if (temBuffet){
+          var pb = aba('buffet','Buffet');
+          CATS.forEach(function(c){
+            var itens = lista(buffet[c[0]]); if (!itens.length) return;
+            var cat = el('div','cd-cat'); cat.appendChild(el('h4','', c[1]));
+            var ul = el('ul','cd-itens'); itens.forEach(function(t){ ul.appendChild(el('li','', t)); });
+            cat.appendChild(ul); pb.appendChild(cat);
+          });
+          if (precos.livre || precos.grelhados){
+            var pr = el('div','cd-precos');
+            if (precos.livre){ var a1 = el('div','cd-preco'); a1.appendChild(el('span','','Buffet livre')); a1.appendChild(el('b','',precos.livre)); pr.appendChild(a1); }
+            if (precos.grelhados){ var a2 = el('div','cd-preco ouro-bg'); a2.appendChild(el('span','','Com grelhados')); a2.appendChild(el('b','',precos.grelhados)); pr.appendChild(a2); }
+            pb.appendChild(pr);
+          }
+        }
+        if (delivery.length){
+          var pd = aba('delivery','Delivery');
+          delivery.slice(0,3).forEach(function(o, i){
+            var n = i + 1, card = el('div','cd-op');
+            var num = el('div','cd-num'); num.appendChild(el('small','','OPÇÃO')); num.appendChild(el('b','',n));
+            card.appendChild(num);
+            card.appendChild(el('h5','', o.prato));
+            card.appendChild(el('p','', lista(o.acompanhamentos).join(' · ')));
+            var pedir = el('a','cd-pedir','Pedir pelo WhatsApp');
+            pedir.href = 'https://wa.me/' + zap + '?text=' + encodeURIComponent('Olá! Quero a opção ' + n + ' do delivery de hoje');
+            pedir.target = '_blank'; pedir.rel = 'noopener';
+            card.appendChild(pedir); pd.appendChild(card);
+          });
+          if (precos.marmita) pd.appendChild(el('p','cd-marmita','Marmita: ' + precos.marmita));
+        }
+        var primeira = temBuffet ? 'buffet' : 'delivery';
+        if (Object.keys(botoes).length > 1) painel.appendChild(abas); /* uma aba só: sem abas */
+        painel.appendChild(corpo); ativa(primeira);
+      }
+      if (!fds) corpo.appendChild(rodape);
+
+      /* abrir / fechar */
+      function abrir(sim, devolveFoco){
+        painel.classList.toggle('aberto', sim);
+        raiz.classList.toggle('aberto', sim);
+        btn.setAttribute('aria-expanded', sim);
+        if (sim) painel.focus({preventScroll:true}); else if (devolveFoco) btn.focus({preventScroll:true});
+      }
+      btn.addEventListener('click', function(e){ e.stopPropagation(); abrir(!painel.classList.contains('aberto')); });
+      fechar.addEventListener('click', function(){ abrir(false, true); });
+      painel.addEventListener('click', function(e){ e.stopPropagation(); });
+      document.addEventListener('click', function(){ if (painel.classList.contains('aberto')) abrir(false); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && painel.classList.contains('aberto')) abrir(false, true); });
+
+      raiz.appendChild(painel); raiz.appendChild(btn); document.body.appendChild(raiz);
+    }
+  } catch (e) { /* o cardápio nunca pode quebrar o site */ }
 })();
 </script>
 </body>
