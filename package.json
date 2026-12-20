@@ -1,0 +1,22 @@
+{
+  "name": "marias-cardapio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cardápio do dia do Marias: área da cliente (/admin), leitura do documento, artes e API pública.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev/servidor.mjs",
+    "teste": "node dev/teste.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@vercel/blob": "^3.0.0",
+    "mammoth": "^1.13.1",
+    "opentype.js": "^2.0.2",
+    "satori": "^0.67.1",
+    "unpdf": "^3.1.0"
+  }
+}
