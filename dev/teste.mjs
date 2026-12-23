@@ -78,7 +78,7 @@ console.log('5. O que o site recebe (/api/cardapio)');
 d = await j(await req('/api/cardapio', { hoje: '2026-12-22' }));
 ok(d.data === '2026-12-22' && d.buffet.quentes.length > 0 && d.delivery.length === 3, 'terça 22/12: buffet + 3 opções de delivery');
 ok(d.buffet.saladas.includes('Vagem') && d.buffet.sobremesas.includes('Torta de bolacha') && d.buffet.sobremesas.includes('Pudim'), 'saladas/sobremesas fixas + "Pudim" só deste dia');
-ok(d.artes.buffet && d.artes.delivery && d.whatsapp === '5551995229307', 'links das artes e WhatsApp presentes');
+ok(d.artes.buffet && d.artes.delivery && d.whatsapp === '555195229307', 'links das artes e WhatsApp presentes');
 d = await j(await req('/api/cardapio', { hoje: '2026-12-26' })); ok(d.fimDeSemana === true, 'sábado → fimDeSemana');
 d = await j(await req('/api/cardapio', { hoje: '2026-12-27' })); ok(d.fimDeSemana === true, 'domingo → fimDeSemana');
 d = await j(await req('/api/cardapio', { hoje: '2027-02-10' })); ok(d.vazio === true, 'dia sem cardápio → vazio (site mostra mensagem neutra)');
