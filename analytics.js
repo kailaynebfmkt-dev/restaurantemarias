@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var GA_ID = 'G-XXXXXXXXXX';                      /* <- COLOQUE AQUI o ID da métrica do GA4 */
+  var GA_ID = 'G-X56KEJ1E5X';                      /* ID da métrica do GA4 (Marias) */
   var DOMINIO_OFICIAL = 'www.restaurantemarias.com.br';
   var CHAVE = 'marias_cookies';                    /* guarda "aceito" ou "recusado" */
   var VALIDADE_MS = 180 * 24 * 60 * 60 * 1000;     /* pergunta de novo depois de 180 dias */
