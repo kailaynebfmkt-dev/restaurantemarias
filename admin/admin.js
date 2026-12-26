@@ -521,7 +521,7 @@
       h('div', { class: 'cartao' }, h('h2', { text: 'Ajustes' }),
         campo('zap', 'WhatsApp de pedidos (com DDD)', f, 'whatsapp', { inputmode: 'tel', ph: '5551999999999', dica: 'Aparece nas artes e no botão do site.' }),
         h('div', { class: 'precos' },
-          campo('p1', 'Buffet livre', f.precos, 'livre', { ph: 'R$ 37' }), campo('p2', 'Com grelhados', f.precos, 'grelhados', { ph: 'R$ 39' }), campo('p3', 'Marmita (delivery)', f.precos, 'marmita', { ph: 'R$ 00', dica: 'Deixe vazio para não mostrar.' }))),
+          campo('p1', 'Buffet completo com grelhados (seg. a sex.)', f.precos, 'livre', { ph: 'R$ 43,00' }), campo('p3', 'Marmita (delivery)', f.precos, 'marmita', { ph: 'R$ 00', dica: 'Deixe vazio para não mostrar.' }))),
       h('button', { class: 'btn grande', type: 'button', text: 'Salvar', onclick: async ev => {
         ev.currentTarget.disabled = true;
         try {

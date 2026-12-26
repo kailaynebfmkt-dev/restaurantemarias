@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Restaurante em Tramandaí | Buffet livre no Marias</title>
-<meta name="description" content="Restaurante no Centro de Tramandaí com buffet livre, grelhados, churrasco no fim de semana e mesas à beira da piscina. Almoço todos os dias, das 11h30 às 14h30.">
+<meta name="description" content="Restaurante no Centro de Tramandaí com buffet livre, grelhados, churrasco aos domingos e mesas à beira da piscina. Almoço todos os dias, das 11h30 às 14h30.">
 <meta name="theme-color" content="#5A0D0D">
 
 <!-- Endereço oficial (com www). O mesmo site também está em restaurantemarias.vercel.app e restaurantemariasss.vercel.app; o canonical diz ao Google qual é o principal. -->
@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://www.restaurantemarias.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Restaurante em Tramandaí | Buffet livre no Marias">
-<meta property="og:description" content="Restaurante no Centro de Tramandaí com buffet livre, grelhados, churrasco no fim de semana e mesas à beira da piscina. Almoço todos os dias, das 11h30 às 14h30.">
+<meta property="og:description" content="Restaurante no Centro de Tramandaí com buffet livre, grelhados, churrasco aos domingos e mesas à beira da piscina. Almoço todos os dias, das 11h30 às 14h30.">
 <meta property="og:image" content="https://www.restaurantemarias.com.br/fotos/og-marias.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,7 +40,7 @@
   "logo": "https://www.restaurantemarias.com.br/fotos/01-logo-marias-transparente.png",
   "hasMap": "https://www.google.com/maps/search/?api=1&query=Marias%20Cozinha%20dos%20Sabores%2C%20R.%20Sahydi%20Abrah%C3%A3o%2C%20639%2C%20Tramanda%C3%AD%20-%20RS",
   "telephone": "+55 51 99522-9307",
-  "priceRange": "R$ 37 – R$ 65",
+  "priceRange": "R$ 43,00 – R$ 69,90",
   "servesCuisine": ["Brasileira", "Buffet livre", "Grelhados", "Churrasco"],
   "foundingDate": "2022",
   "address": {
@@ -282,6 +282,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
 .valor{display:flex;align-items:flex-start;justify-content:center;margin:20px 0 6px;font-family:var(--display);font-weight:700;line-height:1}
 .valor small{font-size:1.3rem;margin:.55em .25em 0 0}
 .valor span{font-size:clamp(4.4rem,7vw,6rem);font-variant-numeric:lining-nums tabular-nums;min-width:2ch}
+.valor sup{font-size:clamp(1.6rem,2.6vw,2.2rem);margin:.45em 0 0 .08em;vertical-align:baseline;line-height:1}
 .cartao .obs{font-size:.86rem;color:#f3d9d0;margin-bottom:26px;flex:1}
 .cartao .btn{width:100%}
 .destaque{border:2px solid transparent;background:linear-gradient(165deg,#8a1a16,#4a0a08) padding-box,conic-gradient(from var(--giro),#8d5f24,#FCE4B8 18%,#D9A55B 32%,#8d5f24 50%,#FCE4B8 68%,#D9A55B 82%,#8d5f24) border-box;box-shadow:0 0 50px -8px rgba(217,165,91,.45),0 30px 60px -30px #000}
@@ -289,6 +290,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
 .motion .destaque{animation:giro 4.5s linear infinite}
 @keyframes giro{to{--giro:360deg}}
 .mais-pedido{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:linear-gradient(100deg,#FCE4B8,#D9A55B);color:var(--vinho);font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:8px 18px;border-radius:999px}
+.inclusos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1160px;margin:38px auto 0;list-style:none;padding:0}
+.inclusos li{border:1px solid rgba(252,228,184,.4);border-radius:999px;padding:10px 20px;font-size:.9rem;font-weight:600;background:rgba(255,255,255,.06)}
 .nota{text-align:center;margin-top:34px;font-size:.92rem;color:#f3d9d0}
 
 /* ---------- ambiente ---------- */
@@ -583,7 +586,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
   <div class="voil esq" aria-hidden="true"><svg><use href="#s-voil"/></svg></div>
   <div class="voil dir" aria-hidden="true"><svg><use href="#s-voil"/></svg></div>
 
-  <a class="selo-hoje h-anima" href="#precos"><small id="selo-dia">De seg. a sex.</small><strong id="selo-texto">Buffet livre a partir de R$&nbsp;37</strong></a>
+  <a class="selo-hoje h-anima" href="#precos"><small id="selo-dia">De seg. a sex.</small><strong id="selo-texto">Buffet completo com grelhados · R$&nbsp;43</strong></a>
 
   <div class="hero-texto">
     <p class="status h-anima" id="status"><i aria-hidden="true"></i><span id="status-texto">Almoço das 11h30 às 14h30</span></p>
@@ -599,8 +602,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
 <!-- 2. MARQUEE -->
 <div class="faixa">
   <div class="trilho">
-    <p>BUFFET LIVRE<em>✦</em>GRELHADOS<em>✦</em>CHURRASCO NO FIM DE SEMANA<em>✦</em>PICANHA &amp; CAMARÃO<em>✦</em>MARMITAS<em>✦</em>EVENTOS<em>✦</em>PISCINA<em>✦</em></p>
-    <p aria-hidden="true">BUFFET LIVRE<em>✦</em>GRELHADOS<em>✦</em>CHURRASCO NO FIM DE SEMANA<em>✦</em>PICANHA &amp; CAMARÃO<em>✦</em>MARMITAS<em>✦</em>EVENTOS<em>✦</em>PISCINA<em>✦</em></p>
+    <p>BUFFET LIVRE<em>✦</em>GRELHADOS<em>✦</em>CHURRASCO AOS DOMINGOS<em>✦</em>PICANHA &amp; CAMARÃO<em>✦</em>MARMITAS<em>✦</em>EVENTOS<em>✦</em>PISCINA<em>✦</em></p>
+    <p aria-hidden="true">BUFFET LIVRE<em>✦</em>GRELHADOS<em>✦</em>CHURRASCO AOS DOMINGOS<em>✦</em>PICANHA &amp; CAMARÃO<em>✦</em>MARMITAS<em>✦</em>EVENTOS<em>✦</em>PISCINA<em>✦</em></p>
   </div>
 </div>
 
@@ -652,33 +655,39 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
   <header class="cab centro" data-revela>
     <span class="rotulo">Preços</span>
     <h2 id="t-precos">Escolha o <em class="script ouro">seu dia</em></h2>
-    <p>Almoço das 11h30 às 14h30. Sábado é dia de picanha e camarão.</p>
+    <p>Almoço das 11h30 às 14h30. Buffet completo todos os dias, e também servimos à kg.</p>
   </header>
 
   <div class="cartoes">
     <article class="cartao" data-cartao>
-      <span class="dias">Seg. a sex.</span>
-      <h3>Buffet livre</h3>
-      <p class="valor"><small>R$</small><span data-conta="37">37</span></p>
-      <p class="obs">Saladas e pratos quentes à vontade.</p>
-      <a class="btn btn-ouro" href="https://wa.me/555195229307?text=Ol%C3%A1%2C%20Marias%21%20Quero%20ir%20no%20buffet%20livre%20de%20segunda%20a%20sexta%20%28R%24%2037%29.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">Quero ir</a>
+      <span class="dias">Segunda a sexta</span>
+      <h3>Buffet completo</h3>
+      <p class="valor"><small>R$</small><span data-conta="43">43</span><sup>,00</sup></p>
+      <p class="obs">Buffet completo com <strong>grelhados</strong>.</p>
+      <a class="btn btn-ouro" href="https://wa.me/555195229307?text=Ol%C3%A1%2C%20Marias%21%20Quero%20ir%20no%20buffet%20completo%20com%20grelhados%20de%20segunda%20a%20sexta%20%28R%24%2043%2C00%29.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">Quero ir</a>
     </article>
     <article class="cartao" data-cartao>
-      <span class="dias">Seg. a sex.</span>
-      <h3>Buffet + grelhados</h3>
-      <p class="valor"><small>R$</small><span data-conta="39">39</span></p>
-      <p class="obs">O buffet livre com os grelhados.</p>
-      <a class="btn btn-ouro" href="https://wa.me/555195229307?text=Ol%C3%A1%2C%20Marias%21%20Quero%20ir%20no%20buffet%20com%20grelhados%20de%20segunda%20a%20sexta%20%28R%24%2039%29.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">Quero ir</a>
+      <span class="dias">Sábados</span>
+      <h3>Buffet completo</h3>
+      <p class="valor"><small>R$</small><span data-conta="54">54</span><sup>,90</sup></p>
+      <p class="obs">Buffet completo com <strong>grelhados</strong>.</p>
+      <a class="btn btn-ouro" href="https://wa.me/555195229307?text=Ol%C3%A1%2C%20Marias%21%20Quero%20ir%20no%20buffet%20completo%20com%20grelhados%20de%20s%C3%A1bado%20%28R%24%2054%2C90%29.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F%20%F0%9F%98%8A" target="_blank" rel="noopener">Quero ir</a>
     </article>
     <article class="cartao destaque" data-cartao>
-      <span class="mais-pedido">O mais pedido</span>
-      <span class="dias">Sáb. e dom.</span>
-      <h3>Buffet + churrasco</h3>
-      <p class="valor ouro"><small>R$</small><span data-conta="65">65</span></p>
-      <p class="obs">Buffet livre com <strong>picanha e camarão</strong>.</p>
-      <a class="btn btn-brasa" href="https://wa.me/555195229307?text=Ol%C3%A1%2C%20Marias%21%20Quero%20ir%20no%20fim%20de%20semana%2C%20no%20buffet%20com%20churrasco%2C%20picanha%20e%20camar%C3%A3o%20%28R%24%2065%29%20%F0%9F%94%A5" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-zap"/></svg>Quero ir</a>
+      <span class="mais-pedido">Com churrasco</span>
+      <span class="dias">Domingos</span>
+      <h3>Buffet completo</h3>
+      <p class="valor ouro"><small>R$</small><span data-conta="69">69</span><sup>,90</sup></p>
+      <p class="obs">Buffet completo com <strong>churrasco</strong>.</p>
+      <a class="btn btn-brasa" href="https://wa.me/555195229307?text=Ol%C3%A1%2C%20Marias%21%20Quero%20ir%20no%20domingo%2C%20no%20buffet%20completo%20com%20churrasco%20%28R%24%2069%2C90%29%20%F0%9F%94%A5" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-zap"/></svg>Quero ir</a>
     </article>
   </div>
+
+  <ul class="inclusos" aria-label="Também no Marias">
+    <li>Também servimos à kg</li>
+    <li>Sobremesa livre</li>
+    <li>Sorvete expresso, 1 por pessoa</li>
+  </ul>
 </section>
 
 <!-- 5. AMBIENTE -->
@@ -803,7 +812,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
   <div class="faq-lista" data-revela>
     <details class="faq-item"><summary>Onde fica o restaurante Marias em Tramandaí?</summary><p>Na R. Sahydi Abrahão, 639, no Centro.</p></details>
     <details class="faq-item"><summary>Qual o horário do almoço?</summary><p>Todos os dias, das 11h30 às 14h30.</p></details>
-    <details class="faq-item"><summary>Tem buffet livre?</summary><p>Sim, todos os dias, com saladas e pratos quentes à vontade. No fim de semana tem churrasco. Os valores estão na <a href="#precos">seção de preços</a>.</p></details>
+    <details class="faq-item"><summary>Tem buffet livre?</summary><p>Sim, todos os dias, com saladas e pratos quentes à vontade. Aos domingos tem churrasco, e também servimos à kg. Os valores estão na <a href="#precos">seção de preços</a>.</p></details>
     <details class="faq-item"><summary>Aceita pet?</summary><p>Sim, seu pet é bem-vindo.</p></details>
     <details class="faq-item"><summary>Tem marmita para entrega?</summary><p>Sim, com tele-entrega ou retirada. É só pedir pelo WhatsApp.</p></details>
     <details class="faq-item"><summary>Dá para fazer evento no restaurante?</summary><p>Sim: aniversários, casamentos, confraternizações e eventos de empresa. Peça o orçamento pelo WhatsApp.</p></details>
@@ -905,9 +914,9 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
     $('#status-texto').textContent = texto;
     $('#status').classList.toggle('aberto', aberto);
 
-    var alvo = (t.dia + salto) % 7, fds = alvo===0 || alvo===6;
+    var alvo = (t.dia + salto) % 7;
     $('#selo-dia').textContent = salto===0 ? 'Hoje' : (salto===1 ? 'Amanhã' : 'Próximo almoço');
-    $('#selo-texto').textContent = fds ? 'Buffet com picanha e camarão · R$ 65' : 'Buffet livre a partir de R$ 37';
+    $('#selo-texto').textContent = alvo===0 ? 'Buffet completo com churrasco · R$ 69,90' : (alvo===6 ? 'Buffet completo com grelhados · R$ 54,90' : 'Buffet completo com grelhados · R$ 43,00');
   }
   try { atualizaHorario(); setInterval(atualizaHorario, 30000); } catch(e){}
 
@@ -1180,7 +1189,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.4vw,4.1re
 
   $$('[data-conta]').forEach(function(n){
     var fim = +n.getAttribute('data-conta'), o = {v:0};
-    /* o texto fica com o valor real (R$ 37, 39, 65) até a animação começar: só aí vai a zero */
+    /* o texto fica com o valor real (R$ 43, 54, 69) até a animação começar: só aí vai a zero */
     gsap.to(o, {v:fim, duration:1.6, ease:'power2.out', onStart:function(){ n.textContent = '0'; }, onUpdate:function(){ n.textContent = Math.round(o.v); }, scrollTrigger:{trigger:n, start:'top 90%', once:true}});
   });
   gsap.from('[data-cartao]', {opacity:0, y:70, duration:1, stagger:.14, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:{trigger:'.cartoes', start:'top 85%', once:true}});
